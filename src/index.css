@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Authentic Sarung Samarinda / Theater tartan weave backdrop with balanced contrast */
+.bg-theater-weave {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.91), rgba(248, 250, 252, 0.95)),
+    url('/assets/aistudio/file_00000000c44461f7b7ec10a12d7c822b_80ccf13c_80ccf13c.png');
+  background-repeat: repeat;
+  background-size: 280px 280px;
+  background-attachment: fixed;
+}
+
+.dark .bg-theater-weave {
+  background-color: #070a11;
+  background-image:
+    linear-gradient(rgba(7, 10, 17, 0.80), rgba(7, 10, 17, 0.88)),
+    url('/assets/aistudio/file_00000000c44461f7b7ec10a12d7c822b_80ccf13c_80ccf13c.png');
+  background-repeat: repeat;
+  background-size: 280px 280px;
+  background-attachment: fixed;
+}
+
+.bg-app-weave {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(rgba(248, 250, 252, 0.93), rgba(248, 250, 252, 0.96)),
+    url('/assets/aistudio/file_00000000c44461f7b7ec10a12d7c822b_80ccf13c_80ccf13c.png');
+  background-repeat: repeat;
+  background-size: 260px 260px;
+  background-attachment: fixed;
+}
+
+.dark .bg-app-weave {
+  background-color: #070a11;
+  background-image:
+    linear-gradient(rgba(7, 10, 17, 0.88), rgba(7, 10, 17, 0.93)),
+    url('/assets/aistudio/file_00000000c44461f7b7ec10a12d7c822b_80ccf13c_80ccf13c.png');
+  background-repeat: repeat;
+  background-size: 260px 260px;
+  background-attachment: fixed;
+}
+
+.hairline-surface {
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgb(226 232 240);
+}
+
+.dark .hairline-surface {
+  background-color: rgba(15, 23, 42, 0.94);
+  border-color: rgb(30 41 59);
+}
+
+/* Protected image anti-drag / anti-context */
+.protected-media {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Print-only helper (hidden on screen, visible on print) */
+.print-only {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  html, body, .bg-app-weave, .bg-theater-weave {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-surface {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

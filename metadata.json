@@ -1,0 +1,6 @@
+{
+  "name": "SP-PPT Samarinda - Sistem Penilaian Proyek Produksi Teater",
+  "description": "Sistem Penilaian Proyek Produksi Teater (SP-PPT) 360°, presensi, manajemen tugas, kas produksi, dan studio teater untuk SMP Negeri 10 Samarinda (~400 pengguna, 18 peran, 4 tahap produksi).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
